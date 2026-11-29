@@ -223,9 +223,6 @@ section.block { padding: 2.75rem 0; }
 .mcard.dark .foot { color: rgb(255 255 255 / .9); }
 .mcard.pale .foot { color: rgb(20 14 10 / .85); text-shadow: 0 1px 0 rgb(255 255 255 / .35); }
 
-/* the deal: the one orchestrated motion on the site (driven from JS with WAAPI) */
-.top10.dealing .mcard { will-change: transform, opacity; }
-
 /* ---------- winners and event rows: a single ledger surface, color stripes carry identity ---------- */
 .ledger { background: var(--umber-2); border: 1px solid var(--seam); border-radius: 0.625rem; overflow: hidden; }
 .row {
@@ -416,10 +413,6 @@ table.prints .num { text-align: right; }
 .pocket.empty { cursor: default; }
 .binder-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.1rem; color: var(--text-soft); }
 .binder-nav span { min-width: 9rem; text-align: center; font-size: var(--t-sm); }
-.turn-next { animation: turnNext .35s var(--ease); }
-.turn-prev { animation: turnPrev .35s var(--ease); }
-@keyframes turnNext { from { opacity: 0; transform: translateX(1.5rem); } }
-@keyframes turnPrev { from { opacity: 0; transform: translateX(-1.5rem); } }
 
 /* ---------- deck "Cards" view: mana-value stacks, laid out like a deck on the table ---------- */
 .stacks { display: flex; gap: 1.1rem; overflow-x: auto; padding: .5rem .25rem 1.25rem; align-items: flex-start; }
@@ -475,7 +468,7 @@ table.prints .num { text-align: right; }
 table.prints tr.current td { box-shadow: inset 0 1px 0 var(--brass), inset 0 -1px 0 var(--brass); }
 
 /* ---------- the table: a deck laid out on a wooden table in 3D ---------- */
-.tscene { position: relative; height: 46rem; --tall: 0; overflow: hidden; border-radius: .75rem; perspective: 140rem; perspective-origin: 50% 20%; cursor: grab; touch-action: none; user-select: none;
+.tscene { position: relative; height: 46rem; overflow: hidden; border-radius: .75rem; perspective: 140rem; perspective-origin: 50% 20%; cursor: grab; touch-action: none; user-select: none;
   background: radial-gradient(80% 70% at 50% 35%, #3a2a1c, #120c08 75%); box-shadow: inset 0 0 6rem rgb(0 0 0 / .7); }
 .tscene.grabbing { cursor: grabbing; }
 .table3d { position: absolute; left: 50%; top: 46%; width: max-content; min-width: 58rem; transform-style: preserve-3d; transform-origin: 50% 50%;

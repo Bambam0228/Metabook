@@ -1,7 +1,6 @@
 // Official Magic color-combination names (guilds, shards, wedges, 4-color "Nephilim" names)
 // plus common aliases (Strixhaven colleges, Tarkir clans, Ikoria triomes, "sans" names).
 export const WUBRG = ['W', 'U', 'B', 'R', 'G'];
-export const COLOR_NAMES = { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green', C: 'Colorless' };
 
 export const COMBOS = [
   { key: '', name: 'Colorless', group: 'Colorless', aliases: ['colorless', 'c', 'eldrazi'] },

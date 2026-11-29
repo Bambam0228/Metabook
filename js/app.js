@@ -222,8 +222,20 @@ const headHTML = (scope, left, right = '') => `
 const RANDOM_Q = encodeURIComponent('game:paper -is:funny -t:basic -is:token (r:r or r:m)');
 const handBuf = [];
 let handFill = null;
+// One search page (175 cards, from a random spot in price order so names and sets mix) feeds the
+// hand for the whole visit: a single request instead of one /cards/random call per card.
+let randPool = null;
+async function nextRandomCard() {
+  if (!randPool?.length) {
+    const page = 1 + Math.floor(Math.random() * 40);
+    const r = await sf(`/cards/search?q=${RANDOM_Q}&unique=cards&order=usd&page=${page}`).catch(() => sf(`/cards/search?q=${RANDOM_Q}&unique=cards&order=usd`));
+    randPool = shuffle((r.data || []).filter((c) => faceImgs(c)[0]));
+  }
+  return randPool.pop();
+}
 async function fetchRandomCard() {
-  const c = await sf(`/cards/random?q=${RANDOM_Q}`, { fresh: true });
+  const c = await nextRandomCard();
+  if (!c) return null;
   const imgs = faceImgs(c);
   if (!imgs[0]) return null;
   await new Promise((r) => { const i = new Image(); i.onload = r; i.onerror = r; i.src = imgs[0]; });

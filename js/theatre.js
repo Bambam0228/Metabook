@@ -40,7 +40,7 @@ export const THEMES = {
   classic: {
     name: 'Classic', mana: [], tag: 'The original grimoire.',
     blurb: 'The calm umber-and-brass look the site started with.',
-    fonts: null, art: [],
+    fonts: 'family=Marcellus&family=Crimson+Pro:ital,wght@0,400;0,600;1,400', art: [],
   },
 };
 const DEFAULT_THEME = 'fantasia';
@@ -200,7 +200,6 @@ const sfx = (() => {
     unlock() { ensure(); },
   };
 })();
-export const playSound = (n) => sfx.play(n);
 
 /* =========================================================================
    THEME: fonts, attributes, art
@@ -399,9 +398,7 @@ function wireMenu() {
       else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
     }
   });
-  // hovering the page links plays the theme's cursor sound
   $$('.hud-nav a').forEach((a) => {
-    a.addEventListener('pointerenter', () => sfx.play('move'));
     a.addEventListener('click', (e) => {
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (a.dataset.key !== sectionOf(here)) navArmed = true; // same section: just switch, no transition
@@ -416,7 +413,6 @@ function wireMenu() {
   });
   $$('.gm-theme', gm).forEach((b) => {
     b.addEventListener('click', () => { setTheme(b.dataset.themePick); sfx.play('confirm'); burstAt(b.getBoundingClientRect()); });
-    b.addEventListener('pointerenter', () => sfx.play('move'));
   });
   $('#cfg-sound').addEventListener('change', (e) => { opts.sound = e.target.checked; store.set('sound', opts.sound); syncConfig(); sfx.play('confirm'); });
   $('#cfg-vol').addEventListener('input', (e) => { opts.volume = Number(e.target.value); store.set('volume', opts.volume); sfx.volume(opts.volume); });
@@ -469,7 +465,7 @@ function buildTitle() {
     if (k !== 'classic') setTimeout(() => sfx.play('swipe'), 120);
   };
   picks.forEach((p, i) => {
-    p.addEventListener('pointerenter', () => { if (sel !== i) { mark(i); p.focus({ preventScroll: true }); } });
+    p.addEventListener('pointerenter', () => { if (sel !== i) { mark(i, false); p.focus({ preventScroll: true }); } });
     p.addEventListener('focus', () => mark(i, false));
     p.addEventListener('click', () => go(p.dataset.pick));
   });
@@ -582,15 +578,8 @@ function burst(x, y, n = 9) {
 function burstAt(r) { burst(r.left + r.width / 2, r.top + r.height / 2, 12); }
 
 /* Page-wide sound and particle hooks */
-const HOVERABLE = '.btn, .opt, .seg button, .seg a, .mcard, .row, .standing, a.pocket, .pocket, .gm-theme, .hud-set, .hud-snd, .chapter, .title-pick, .cline, .suggest button, .cmdrs a, .posts a';
+// Sounds answer clicks and keys only; hovering is silent.
 function wirePage() {
-  document.addEventListener('pointerover', (e) => {
-    const t = e.target.closest?.(HOVERABLE);
-    if (!t || t === wirePage.last) return;
-    wirePage.last = t;
-    if (!t.closest('#gm')) sfx.play('tap');
-  });
-  document.addEventListener('pointerout', (e) => { if (!e.relatedTarget?.closest?.(HOVERABLE)) wirePage.last = null; });
   // While a finger or mouse button is down (dragging the 3D table, turning a binder page) the slow
   // background drift pauses, so all the frame time goes to what is being touched.
   let quietT = 0;
