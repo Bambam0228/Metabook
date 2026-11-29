@@ -1,0 +1,9 @@
+{
+  // Meta Grimoire on Cloudflare: a static site served as Worker static assets (no Worker code).
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "meta-grimoire",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "."
+  }
+}

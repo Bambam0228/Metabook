@@ -51,7 +51,10 @@ export function scoreArchetypes(events, today, days, offset = 0) {
       if (d.rank <= 8 && major) a.majorTop8++;
       if (d.colors !== undefined && d.colors !== null) a.colorVotes[d.colors] = (a.colorVotes[d.colors] || 0) + 1;
       const better =
-        !a.best || d.rank < a.best.rank || (d.rank === a.best.rank && ev.date > a.best.date);
+        !a.best ||
+        // a finish with a stored list beats one without, so the card always opens a real list
+        (d.deckId != null) > (a.best.deckId != null) ||
+        ((d.deckId != null) === (a.best.deckId != null) && (d.rank < a.best.rank || (d.rank === a.best.rank && ev.date > a.best.date)));
       if (better) a.best = { deckId: d.deckId, rank: d.rank, date: ev.date, event: ev.name, eventId: ev.id, player: d.player };
     }
   }

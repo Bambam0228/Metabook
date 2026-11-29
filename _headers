@@ -1,0 +1,9 @@
+# Fresh tournament data every visit (revalidated, tiny 304s when unchanged)
+/data/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/js/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/css/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

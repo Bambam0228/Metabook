@@ -1,0 +1,13 @@
+# Only the site itself is uploaded: index.html, css/, js/, data/ and _headers.
+.git/
+.github/
+node_modules/
+scripts/
+dist/
+README.md
+netlify.toml
+wrangler.jsonc
+.assetsignore
+package.json
+package-lock.json
+*.gz
