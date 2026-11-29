@@ -224,14 +224,16 @@ const handBuf = [];
 let handFill = null;
 // One search page (175 cards, from a random spot in price order so names and sets mix) feeds the
 // hand for the whole visit: a single request instead of one /cards/random call per card.
-let randPool = null;
+let randPool = null; // a promise, shared by every caller until its cards run out
 async function nextRandomCard() {
-  if (!randPool?.length) {
+  const cur = randPool;
+  if (cur && !(await cur).length && randPool === cur) randPool = null;
+  randPool ??= (async () => {
     const page = 1 + Math.floor(Math.random() * 40);
-    const r = await sf(`/cards/search?q=${RANDOM_Q}&unique=cards&order=usd&page=${page}`).catch(() => sf(`/cards/search?q=${RANDOM_Q}&unique=cards&order=usd`));
-    randPool = shuffle((r.data || []).filter((c) => faceImgs(c)[0]));
-  }
-  return randPool.pop();
+    const r = await sf(`/cards/search?q=${RANDOM_Q}&unique=cards&order=usd&page=${page}`).catch(() => sf(`/cards/search?q=${RANDOM_Q}&unique=cards&order=usd`)).catch(() => ({}));
+    return shuffle((r.data || []).filter((c) => faceImgs(c)[0]));
+  })();
+  return (await randPool).pop();
 }
 async function fetchRandomCard() {
   const c = await nextRandomCard();
