@@ -1,9 +1,14 @@
-# Fresh tournament data every visit (revalidated, tiny 304s when unchanged)
+# Every visit checks for a newer file (unchanged files answer with a tiny 304), so a deploy
+# never pairs a new page with yesterday's scripts or styles.
 /data/*
   Cache-Control: public, max-age=0, must-revalidate
 
 /js/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
 
 /css/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
