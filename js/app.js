@@ -1935,11 +1935,14 @@ async function viewDeck([fmt, idStr], token) {
 
   const dealTable = () => {
     if (REDUCED.matches) return;
-    $$('.tc', $('#deckbody')).forEach((c) => {
+    const scene = $('.tscene');
+    scene?.classList.add('dealing');
+    const falls = $$('.tc', $('#deckbody')).map((c) => {
       const i = Number(c.style.getPropertyValue('--i'));
-      c.animate([{ transform: 'translate3d(0, -18rem, 14rem) rotate(-14deg)', opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }],
-        { duration: 520, delay: Math.min(i * 14, 1400), easing: 'cubic-bezier(.22,.8,.26,1)', fill: 'backwards' });
+      return c.animate([{ transform: 'translate3d(0, -18rem, 14rem) rotate(-14deg)', opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }],
+        { duration: 520, delay: Math.min(i * 14, 1400), easing: 'cubic-bezier(.22,.8,.26,1)', fill: 'backwards' }).finished;
     });
+    Promise.allSettled(falls).then(() => scene?.classList.remove('dealing'));
   };
   const wireTable = () => {
     const scene = $('.tscene');
